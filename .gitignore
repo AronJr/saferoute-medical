@@ -1,0 +1,21 @@
+# Database credentials
+config/db.php
+
+# User uploaded files
+uploads/avatars/*
+uploads/listings/*
+uploads/messages/*
+!uploads/avatars/.gitkeep
+!uploads/listings/.gitkeep
+!uploads/messages/.gitkeep
+
+# Docs (large files)
+docs/screenshots/
+docs/diagrams/
+docs/*.pptx
+docs/*.py
+
+# System files
+.DS_Store
+Thumbs.db
+*.log

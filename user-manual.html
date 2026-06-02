@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeRoute Medical — User Manual</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; color: #1e293b; background: #fff; }
+
+  /* Cover page */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0d9488 0%, #16a34a 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 40px;
+    page-break-after: always;
+  }
+  .cover-logo { font-size: 64px; margin-bottom: 20px; }
+  .cover h1 { font-size: 42px; font-weight: 800; letter-spacing: -1px; margin-bottom: 8px; }
+  .cover h1 span { color: #a7f3d0; }
+  .cover .subtitle { font-size: 18px; opacity: 0.9; margin-bottom: 40px; }
+  .cover .doc-info { background: rgba(255,255,255,0.15); border-radius: 12px; padding: 24px 40px; }
+  .cover .doc-info p { font-size: 15px; margin: 6px 0; opacity: 0.95; }
+  .cover .doc-info strong { color: #a7f3d0; }
+
+  /* TOC */
+  .toc-page { padding: 60px 80px; page-break-after: always; }
+  .toc-page h2 { font-size: 28px; color: #0d9488; border-bottom: 3px solid #0d9488; padding-bottom: 10px; margin-bottom: 30px; }
+  .toc-section { margin-bottom: 8px; }
+  .toc-section a { text-decoration: none; color: #1e293b; font-size: 14px; display: flex; justify-content: space-between; border-bottom: 1px dotted #cbd5e1; padding: 5px 0; }
+  .toc-section a:hover { color: #0d9488; }
+  .toc-section.sub a { padding-left: 24px; color: #475569; font-size: 13px; }
+  .toc-chapter { font-weight: 700; color: #0d9488; font-size: 15px; margin-top: 20px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* Content */
+  .content { padding: 60px 80px; }
+  .chapter { page-break-before: always; }
+  .chapter:first-child { page-break-before: avoid; }
+
+  h2.chapter-title {
+    font-size: 26px; font-weight: 800; color: #0d9488;
+    border-left: 5px solid #0d9488; padding-left: 16px;
+    margin-bottom: 24px; margin-top: 0;
+  }
+  h3 { font-size: 17px; color: #16a34a; margin: 28px 0 12px; font-weight: 700; }
+  h4 { font-size: 14px; color: #1e293b; margin: 20px 0 8px; font-weight: 700; }
+  p { line-height: 1.75; margin-bottom: 12px; color: #334155; }
+  ul, ol { padding-left: 22px; margin-bottom: 14px; }
+  li { line-height: 1.75; color: #334155; margin-bottom: 4px; }
+
+  /* Info boxes */
+  .note { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; }
+  .note strong { color: #15803d; }
+  .warning { background: #fff7ed; border-left: 4px solid #f59e0b; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; }
+  .warning strong { color: #b45309; }
+  .tip { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; }
+  .tip strong { color: #1d4ed8; }
+
+  /* Step boxes */
+  .steps { counter-reset: step; margin: 16px 0; }
+  .step { display: flex; gap: 16px; margin-bottom: 14px; align-items: flex-start; }
+  .step-num {
+    background: #0d9488; color: white; width: 28px; height: 28px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px; flex-shrink: 0; margin-top: 2px;
+  }
+  .step-body p { margin: 0; }
+  .step-body strong { display: block; margin-bottom: 3px; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+  th { background: #0d9488; color: white; padding: 10px 14px; text-align: left; font-weight: 600; }
+  td { padding: 9px 14px; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  /* Role badge */
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .badge-buyer { background: #dbeafe; color: #1d4ed8; }
+  .badge-seller { background: #dcfce7; color: #15803d; }
+  .badge-biz { background: #fef9c3; color: #854d0e; }
+  .badge-admin { background: #fee2e2; color: #b91c1c; }
+
+  /* Footer */
+  @media print {
+    .cover { min-height: 100vh; }
+    .chapter { page-break-before: always; }
+    body { font-size: 13px; }
+    .content { padding: 40px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ COVER PAGE -->
+<div class="cover">
+  <div class="cover-logo">⚕️</div>
+  <h1>Safe<span>Route</span> Medical</h1>
+  <div class="subtitle">South Africa's C2C Medical Equipment Marketplace</div>
+  <div class="doc-info">
+    <p><strong>Document Type:</strong> User Manual</p>
+    <p><strong>Version:</strong> 1.0</p>
+    <p><strong>Platform:</strong> SafeRoute Medical Web Application</p>
+    <p><strong>Student:</strong> Arone Simbine Junior</p>
+    <p><strong>Student Number:</strong> 92JQZT372</p>
+    <p><strong>Subject:</strong> ITECA3-12 — Eduvos</p>
+    <p><strong>Date:</strong> June 2026</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ TABLE OF CONTENTS -->
+<div class="toc-page">
+  <h2>Table of Contents</h2>
+
+  <div class="toc-chapter">1. Introduction</div>
+  <div class="toc-section"><a href="#intro">1.1 About SafeRoute Medical<span>3</span></a></div>
+  <div class="toc-section"><a href="#system-req">1.2 System Requirements<span>3</span></a></div>
+  <div class="toc-section"><a href="#roles">1.3 User Roles Overview<span>3</span></a></div>
+
+  <div class="toc-chapter">2. Getting Started</div>
+  <div class="toc-section"><a href="#register">2.1 Creating an Account<span>4</span></a></div>
+  <div class="toc-section"><a href="#login">2.2 Logging In<span>4</span></a></div>
+  <div class="toc-section"><a href="#profile">2.3 Setting Up Your Profile<span>4</span></a></div>
+
+  <div class="toc-chapter">3. Buyer Guide</div>
+  <div class="toc-section"><a href="#browse">3.1 Browsing & Searching Listings<span>5</span></a></div>
+  <div class="toc-section"><a href="#wishlist">3.2 Using the Wishlist<span>5</span></a></div>
+  <div class="toc-section"><a href="#contact-seller">3.3 Contacting a Seller<span>5</span></a></div>
+  <div class="toc-section"><a href="#orders">3.4 Viewing Orders<span>6</span></a></div>
+  <div class="toc-section"><a href="#reviews">3.5 Leaving a Review<span>6</span></a></div>
+  <div class="toc-section"><a href="#report">3.6 Reporting a Listing<span>6</span></a></div>
+
+  <div class="toc-chapter">4. Seller Guide</div>
+  <div class="toc-section"><a href="#seller-types">4.1 Individual vs Business Seller<span>7</span></a></div>
+  <div class="toc-section"><a href="#post-listing">4.2 Posting a Listing<span>7</span></a></div>
+  <div class="toc-section"><a href="#manage-listings">4.3 Managing Your Listings<span>8</span></a></div>
+  <div class="toc-section"><a href="#seller-messages">4.4 Responding to Buyers<span>8</span></a></div>
+  <div class="toc-section"><a href="#biz-verification">4.5 Business Verification<span>8</span></a></div>
+
+  <div class="toc-chapter">5. Admin Guide</div>
+  <div class="toc-section"><a href="#admin-dashboard">5.1 Admin Dashboard<span>9</span></a></div>
+  <div class="toc-section"><a href="#admin-users">5.2 Managing Users<span>9</span></a></div>
+  <div class="toc-section"><a href="#admin-businesses">5.3 Verifying Businesses<span>9</span></a></div>
+  <div class="toc-section"><a href="#admin-listings">5.4 Managing Listings<span>10</span></a></div>
+  <div class="toc-section"><a href="#admin-reports">5.5 Handling Reports<span>10</span></a></div>
+
+  <div class="toc-chapter">6. Messages</div>
+  <div class="toc-section"><a href="#messages">6.1 Using the Messaging System<span>11</span></a></div>
+
+  <div class="toc-chapter">7. Troubleshooting & FAQ</div>
+  <div class="toc-section"><a href="#faq">7.1 Frequently Asked Questions<span>11</span></a></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ CONTENT -->
+<div class="content">
+
+<!-- Chapter 1 -->
+<div class="chapter" id="intro">
+  <h2 class="chapter-title">1. Introduction</h2>
+
+  <h3>1.1 About SafeRoute Medical</h3>
+  <p>SafeRoute Medical is a South African Consumer-to-Consumer (C2C) online marketplace dedicated to the buying and selling of medical equipment and supplies. The platform connects individual sellers, verified healthcare businesses, and buyers within South Africa's healthcare sector.</p>
+  <p>SafeRoute Medical provides a safe, structured environment for transactions involving:</p>
+  <ul>
+    <li>Diagnostic equipment (blood pressure monitors, stethoscopes, pulse oximeters)</li>
+    <li>Mobility and rehabilitation aids (wheelchairs, walkers, crutches)</li>
+    <li>Hospital beds and furniture</li>
+    <li>Surgical instruments and PPE</li>
+    <li>Laboratory equipment and consumables</li>
+    <li>Imaging equipment</li>
+  </ul>
+
+  <h3 id="system-req">1.2 System Requirements</h3>
+  <table>
+    <tr><th>Requirement</th><th>Minimum</th></tr>
+    <tr><td>Web Browser</td><td>Google Chrome 90+, Mozilla Firefox 88+, Microsoft Edge 90+, Safari 14+</td></tr>
+    <tr><td>Internet Connection</td><td>Required for all features</td></tr>
+    <tr><td>Screen Resolution</td><td>1024×768 minimum (responsive — works on mobile)</td></tr>
+    <tr><td>JavaScript</td><td>Must be enabled</td></tr>
+  </table>
+
+  <h3 id="roles">1.3 User Roles Overview</h3>
+  <p>SafeRoute Medical has four user roles, each with different capabilities:</p>
+  <table>
+    <tr><th>Role</th><th>Who</th><th>What They Can Do</th></tr>
+    <tr>
+      <td><span class="badge badge-buyer">Buyer</span></td>
+      <td>Anyone purchasing equipment</td>
+      <td>Browse listings, wishlist, message sellers, place orders, leave reviews, report listings</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-seller">Individual Seller</span></td>
+      <td>Private individuals selling equipment</td>
+      <td>All buyer actions + post listings immediately, manage own listings</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-biz">Business Seller</span></td>
+      <td>Healthcare businesses, suppliers</td>
+      <td>All seller actions + business profile; must be verified by admin before posting</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-admin">Admin</span></td>
+      <td>Platform administrators</td>
+      <td>Full platform control — manage users, verify businesses, remove listings, action reports</td>
+    </tr>
+  </table>
+</div>
+
+<!-- Chapter 2 -->
+<div class="chapter" id="register">
+  <h2 class="chapter-title">2. Getting Started</h2>
+
+  <h3>2.1 Creating an Account</h3>
+  <p>To access the full features of SafeRoute Medical, you must register for an account.</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><strong>Go to the Register page</strong><p>Click the <em>Register</em> button in the top-right corner of any page, or navigate to <code>/register.php</code>.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Choose your account type</strong><p>Select <em>Buyer</em>, <em>Individual Seller</em>, or <em>Business Seller</em>. Business sellers will need to complete a business profile.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Fill in your details</strong><p>Enter your first name, last name, email address, and a password (minimum 8 characters). Business sellers also enter their business name and registration number.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><strong>Submit the form</strong><p>Click <em>Create Account</em>. You will be logged in automatically and redirected to your dashboard.</p></div></div>
+  </div>
+  <div class="warning"><strong>⚠ Business Sellers:</strong> After registration your account will have a <em>Pending</em> status. An admin must approve your business profile before you can post listings. You will see a notice on your dashboard during this time.</div>
+
+  <h3 id="login">2.2 Logging In</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><strong>Go to the Login page</strong><p>Click <em>Log In</em> in the top-right corner.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Enter your credentials</strong><p>Type your registered email address and password.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Click Log In</strong><p>You will be redirected to your dashboard on success.</p></div></div>
+  </div>
+  <div class="tip"><strong>💡 Tip:</strong> If you forget your password, contact the platform administrator.</div>
+
+  <h3 id="profile">2.3 Setting Up Your Profile</h3>
+  <p>Your profile page lets you personalise your account and keep your information up to date.</p>
+  <h4>Profile Photo</h4>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><p>Go to <em>Dashboard → Edit Profile</em> (or click your avatar in the top-right corner → <em>Profile</em>).</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><p>Under <em>Profile Photo</em>, click <em>Choose File</em> and select a JPEG, PNG, or WebP image (max 3 MB).</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><p>A preview appears immediately. Click <em>Save Photo</em> to upload.</p></div></div>
+  </div>
+  <h4>Personal Information</h4>
+  <p>Update your first name, last name, phone number, province, and city under the <em>Personal Information</em> section. Click <em>Save Changes</em> when done.</p>
+  <h4>Change Password</h4>
+  <p>Enter your current password, then your new password twice in the <em>Change Password</em> section. New passwords must be at least 8 characters.</p>
+  <div class="note"><strong>Note:</strong> Your email address cannot be changed after registration.</div>
+</div>
+
+<!-- Chapter 3 -->
+<div class="chapter" id="browse">
+  <h2 class="chapter-title">3. Buyer Guide</h2>
+
+  <h3>3.1 Browsing &amp; Searching Listings</h3>
+  <h4>Browsing by Category</h4>
+  <p>Click <em>All Categories</em> in the navigation bar to see a dropdown menu of all medical equipment categories. Click any category to view all listings within it.</p>
+  <h4>Searching</h4>
+  <p>Type keywords into the search bar at the top of the page (e.g. "wheelchair", "stethoscope") and press Enter or click the search icon.</p>
+  <h4>Filtering Results</h4>
+  <p>On the <em>Browse All</em> page you can filter by:</p>
+  <ul>
+    <li><strong>Category</strong> — narrow down by equipment type</li>
+    <li><strong>Condition</strong> — New, Like New, Good, Fair, Poor</li>
+    <li><strong>Province</strong> — find sellers near you</li>
+    <li><strong>Price range</strong> — set a minimum and maximum price</li>
+    <li><strong>Sort</strong> — newest, oldest, price low to high, price high to low</li>
+  </ul>
+  <h4>Viewing a Listing</h4>
+  <p>Click any listing card to open the full detail page. You will see all images (click to enlarge), the full description, the seller's location, and their contact options.</p>
+
+  <h3 id="wishlist">3.2 Using the Wishlist</h3>
+  <p>Save listings you are interested in for later by clicking the <strong>heart icon (♡)</strong> on any listing card or detail page. The heart turns red when saved.</p>
+  <p>To view your saved listings, click <em>Wishlist</em> in the navigation or your dashboard sidebar. You can remove items by clicking the heart icon again.</p>
+  <div class="note"><strong>Note:</strong> You must be logged in to use the wishlist.</div>
+
+  <h3 id="contact-seller">3.3 Contacting a Seller</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><p>Open the listing you are interested in.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><p>Click the <em>Message Seller</em> button on the listing page.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><p>Type your enquiry in the message box and click <em>Send</em>.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><p>The seller will receive a notification. Their reply will appear in your <em>Messages</em> inbox.</p></div></div>
+  </div>
+  <div class="warning"><strong>⚠ Safety Tip:</strong> Never pay or share banking details before inspecting the item in person or via a verified payment channel. SafeRoute Medical does not process payments — always verify the seller's credentials.</div>
+
+  <h3 id="orders">3.4 Viewing Orders</h3>
+  <p>All your purchase transactions are tracked under <em>Dashboard → My Orders</em>. You can see the order status, the listing it relates to, and the seller's contact information.</p>
+
+  <h3 id="reviews">3.5 Leaving a Review</h3>
+  <p>After a completed order you can rate the seller to help the community make informed decisions.</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><p>Go to <em>My Orders</em> and find the completed order.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><p>Click <em>Leave a Review</em>.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><p>Select a star rating (1–5) and write an optional comment.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><p>Click <em>Submit Review</em>. The review appears on the seller's public profile.</p></div></div>
+  </div>
+
+  <h3 id="report">3.6 Reporting a Listing</h3>
+  <p>If you find a listing that violates platform rules (counterfeit goods, unsafe items, misleading description), you can report it.</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><p>Open the listing and scroll to the bottom.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><p>Click <em>Report this listing</em>.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><p>Select the reason and add any details, then click <em>Submit Report</em>.</p></div></div>
+  </div>
+  <div class="note"><strong>Note:</strong> Reports are reviewed by the admin team. Abuse of the report system may result in account suspension.</div>
+</div>
+
+<!-- Chapter 4 -->
+<div class="chapter" id="seller-types">
+  <h2 class="chapter-title">4. Seller Guide</h2>
+
+  <h3>4.1 Individual vs Business Seller</h3>
+  <table>
+    <tr><th>Feature</th><th>Individual Seller</th><th>Business Seller</th></tr>
+    <tr><td>Post listings immediately</td><td>✅ Yes</td><td>❌ Not until approved</td></tr>
+    <tr><td>Business profile &amp; badge</td><td>❌ No</td><td>✅ Yes</td></tr>
+    <tr><td>Verified seller checkmark</td><td>❌ No</td><td>✅ After approval</td></tr>
+    <tr><td>VAT / registration number</td><td>❌ No</td><td>✅ Required</td></tr>
+    <tr><td>Appears on Verified Sellers page</td><td>❌ No</td><td>✅ Yes</td></tr>
+  </table>
+
+  <h3 id="post-listing">4.2 Posting a Listing</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><strong>Click "+ Sell" or "Post New"</strong><p>Found in the top navigation bar or on your dashboard.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Select a Category</strong><p>Choose the most relevant medical equipment category. If the category is consumable (e.g. PPE, pharmaceuticals), an <em>Expiration Date</em> field will appear — this is required.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Fill in Listing Details</strong>
+      <ul style="margin-top:6px;">
+        <li><strong>Title</strong> — clear, descriptive name of the item</li>
+        <li><strong>Description</strong> — condition details, usage history, included accessories</li>
+        <li><strong>Price</strong> — in South African Rand (ZAR)</li>
+        <li><strong>Condition</strong> — New, Like New, Good, Fair, or Poor</li>
+        <li><strong>Province &amp; City</strong> — your location for buyer filtering</li>
+      </ul>
+    </div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><strong>Upload Images</strong><p>Upload up to 5 images (JPEG, PNG, or WebP, max 5 MB each). The first image becomes the primary thumbnail. Mark a different image as primary if needed.</p></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-body"><strong>Submit</strong><p>Click <em>Post Listing</em>. Your listing goes live immediately (for individual sellers) or once your business is approved (for business sellers).</p></div></div>
+  </div>
+  <div class="tip"><strong>💡 Tips for a great listing:</strong> Use clear photos with good lighting. Write an honest, detailed description. Set a competitive price by checking similar listings first.</div>
+
+  <h3 id="manage-listings">4.3 Managing Your Listings</h3>
+  <p>Go to <em>Dashboard → My Listings</em> to see all your active, sold, and expired listings.</p>
+  <table>
+    <tr><th>Action</th><th>How</th></tr>
+    <tr><td>Edit listing</td><td>Click the <em>Edit</em> button on any listing</td></tr>
+    <tr><td>Mark as sold</td><td>Edit the listing and change status to <em>Sold</em></td></tr>
+    <tr><td>Remove listing</td><td>Click <em>Remove</em> — this hides the listing permanently</td></tr>
+  </table>
+  <div class="note"><strong>Note on Expiry:</strong> Listings in consumable categories automatically expire on their expiration date and are hidden from buyers. You can re-activate or re-post the listing if needed.</div>
+
+  <h3 id="seller-messages">4.4 Responding to Buyers</h3>
+  <p>When a buyer messages you about a listing, you will see an unread badge on the <em>Messages</em> icon in the navigation bar. Click it to open your inbox, select the conversation, and reply.</p>
+  <div class="warning"><strong>⚠ Important:</strong> Never share your banking details in messages. Arrange payment and collection safely in person or through a trusted payment service.</div>
+
+  <h3 id="biz-verification">4.5 Business Verification Process</h3>
+  <p>If you registered as a Business Seller, your account starts with a <em>Pending</em> verification status. Here is what happens:</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><strong>Registration</strong><p>You register with your business name and registration number. Status is set to <em>Pending</em>.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Admin Review</strong><p>An admin reviews your business profile — this typically happens within 1–2 business days.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Outcome</strong><p>You will receive either <em>Approved</em> (you can now post listings and appear as a verified seller) or <em>Rejected</em> (you will see the reason and can update your profile and request re-review).</p></div></div>
+  </div>
+  <p>You can update your business profile at any time under <em>Profile → Business Profile</em>.</p>
+</div>
+
+<!-- Chapter 5 -->
+<div class="chapter" id="admin-dashboard">
+  <h2 class="chapter-title">5. Admin Guide</h2>
+  <div class="warning"><strong>⚠ Admin access only.</strong> This section is for platform administrators only. Admin credentials are managed separately and should never be shared.</div>
+
+  <h3>5.1 Admin Dashboard</h3>
+  <p>Access the admin panel by clicking <em>Admin Panel</em> in the user dropdown menu (only visible to admin accounts). The dashboard shows:</p>
+  <ul>
+    <li>Total registered users</li>
+    <li>Total active listings</li>
+    <li>Pending business verifications</li>
+    <li>Open reports awaiting action</li>
+  </ul>
+
+  <h3 id="admin-users">5.2 Managing Users</h3>
+  <p>Navigate to <em>Admin → Users</em> to see all registered accounts.</p>
+  <table>
+    <tr><th>Action</th><th>How</th><th>Effect</th></tr>
+    <tr><td>View user details</td><td>Click user row</td><td>See full profile, role, and account status</td></tr>
+    <tr><td>Suspend user</td><td>Toggle <em>Active</em> status to off</td><td>User cannot log in until reinstated</td></tr>
+    <tr><td>Change role</td><td>Select new role from dropdown</td><td>Changes the user's permissions immediately</td></tr>
+  </table>
+
+  <h3 id="admin-businesses">5.3 Verifying Businesses</h3>
+  <p>Navigate to <em>Admin → Business Verification</em> to see all pending business seller applications.</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><p>Review the business name, registration number, VAT number, description, and website.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><p>If the business is legitimate: click <em>Approve</em>. The seller can now post listings and appears on the Verified Sellers page.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><p>If the business cannot be verified: click <em>Reject</em>. The seller is notified and may update their information.</p></div></div>
+  </div>
+
+  <h3 id="admin-listings">5.4 Managing Listings</h3>
+  <p>Navigate to <em>Admin → Listings</em> to see all platform listings. You can:</p>
+  <ul>
+    <li>Search and filter listings by status, category, or seller</li>
+    <li>Remove any listing that violates platform policies (click <em>Remove</em>)</li>
+    <li>View full listing details including all images</li>
+  </ul>
+
+  <h3 id="admin-reports">5.5 Handling Reports</h3>
+  <p>Navigate to <em>Admin → Reports</em> to view all listings that have been flagged by buyers.</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><p>Read the report reason and any additional details provided by the reporter.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><p>Click <em>View Listing</em> to inspect the reported listing.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><p>Take action: <em>Remove Listing</em> if it violates policy, or <em>Dismiss Report</em> if it is unfounded.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><p>The report status updates to <em>Resolved</em> and is archived.</p></div></div>
+  </div>
+</div>
+
+<!-- Chapter 6 -->
+<div class="chapter" id="messages">
+  <h2 class="chapter-title">6. Messages</h2>
+
+  <h3>6.1 Using the Messaging System</h3>
+  <p>SafeRoute Medical includes a built-in messaging system so buyers and sellers can communicate directly about listings without sharing personal contact details.</p>
+  <h4>Accessing Messages</h4>
+  <p>Click the <strong>chat icon</strong> in the top navigation bar. A red badge shows the number of unread messages.</p>
+  <h4>Reading a Message</h4>
+  <p>Your inbox shows all conversations grouped by listing. Click any conversation to read the full thread.</p>
+  <h4>Replying</h4>
+  <p>Type your reply in the text box at the bottom of the conversation and click <em>Send</em>.</p>
+  <h4>Starting a New Conversation</h4>
+  <p>New conversations can only be started from a listing page. Open the listing you want to ask about and click <em>Message Seller</em>.</p>
+  <div class="tip"><strong>💡 Tip:</strong> Keep all communications on the platform. This protects both buyers and sellers in case of disputes.</div>
+</div>
+
+<!-- Chapter 7 -->
+<div class="chapter" id="faq">
+  <h2 class="chapter-title">7. Troubleshooting &amp; FAQ</h2>
+
+  <h3>7.1 Frequently Asked Questions</h3>
+
+  <h4>I cannot log in. What should I do?</h4>
+  <p>Make sure you are using the email address you registered with and that Caps Lock is off. If you still cannot log in, contact the platform administrator to check your account status.</p>
+
+  <h4>My listing is not appearing in search results.</h4>
+  <p>Check that your listing status is <em>Active</em> under <em>My Listings</em>. If your listing is in a consumable category, confirm the expiration date has not passed. Business sellers must also have an <em>Approved</em> verification status.</p>
+
+  <h4>I uploaded a profile photo but it is not showing.</h4>
+  <p>Make sure your photo is JPEG, PNG, or WebP format and is under 3 MB. Clear your browser cache and refresh the page.</p>
+
+  <h4>I am a Business Seller but cannot post listings.</h4>
+  <p>Your business account must be approved by an admin before you can post listings. Check your <em>Dashboard</em> — if you see a <em>Pending</em> notice, wait for admin approval.</p>
+
+  <h4>A buyer is asking me to pay first and they will send the item.</h4>
+  <p>This is a common scam. SafeRoute Medical recommends that both parties meet in person for physical inspection before any payment is made. Never pay upfront to an unverified seller.</p>
+
+  <h4>How do I delete my account?</h4>
+  <p>Account deletion is handled by the platform administrator. Contact the admin through the <em>Contact</em> page.</p>
+
+  <h4>My consumable listing disappeared.</h4>
+  <p>Listings in consumable categories (e.g. PPE, pharmaceuticals) automatically expire on their expiration date. You can re-post the listing with an updated date.</p>
+
+  <h4>I need to contact the platform.</h4>
+  <p>Use the <em>Contact</em> page accessible from the top navigation bar or the site footer.</p>
+
+  <div style="margin-top:60px; padding-top:30px; border-top:2px solid #e2e8f0; text-align:center; color:#94a3b8; font-size:12px;">
+    <p>SafeRoute Medical — User Manual v1.0 &nbsp;|&nbsp; Arone Simbine Junior &nbsp;|&nbsp; 92JQZT372 &nbsp;|&nbsp; ITECA3-12 &nbsp;|&nbsp; Eduvos &nbsp;|&nbsp; June 2026</p>
+  </div>
+</div>
+
+</div><!-- end .content -->
+</body>
+</html>
